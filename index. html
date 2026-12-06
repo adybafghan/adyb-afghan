@@ -3,199 +3,285 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADYB AFGHAN 🇦🇫</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:#080808;
-  color:#f5d477;
-  text-align:center;
+ margin:0;background:#090909;color:#f5d477;
+ font-family:Tahoma,Arial,sans-serif;text-align:center
 }
 header{
-  padding:25px 12px;
-  background:linear-gradient(135deg,#17130a,#000);
-  border-bottom:2px solid #c69b35;
+ padding:25px 12px;
+ background:linear-gradient(140deg,#29200d,#050505);
+ border-bottom:2px solid #c69b35
 }
-h1{margin:8px;font-size:27px}
-header p{color:#fff}
-.clock{color:#e6c46b;font-size:15px}
-.container{
-  max-width:500px;
-  margin:25px auto;
-  padding:20px;
-}
+.logo{font-size:48px}
+h1{font-size:27px;margin:8px}
+header p{color:#eee;font-size:13px}
+#clock{font-size:13px;color:#e8c66f}
+.container{max-width:520px;margin:22px auto;padding:12px}
 .card{
-  background:#151515;
-  border:1px solid #a9812c;
-  border-radius:18px;
-  padding:22px;
-  box-shadow:0 0 18px #9b782b33;
+ background:#151515;border:1px solid #a9812c;
+ border-radius:18px;padding:20px;margin-bottom:18px;
+ box-shadow:0 0 18px #b58b3022
 }
-label{
-  display:block;
-  text-align:right;
-  margin:15px 0 7px;
-}
+h2{font-size:19px}
+label{display:block;text-align:right;margin:14px 0 7px}
 input,select{
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid #b38b38;
-  background:#080808;
-  color:#fff;
-  font-size:16px;
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #9c782e;background:#080808;
+ color:white;font-size:16px
 }
 button{
-  width:100%;
-  padding:13px;
-  margin-top:17px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(90deg,#a77b20,#f2d47c);
-  color:#111;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
+ width:100%;padding:13px;margin-top:13px;
+ border:0;border-radius:10px;
+ background:linear-gradient(90deg,#a77b20,#f2d47c);
+ color:#111;font-size:16px;font-weight:bold
 }
+button.dark{background:#333;color:#fff}
 .result{
-  margin-top:20px;
-  padding:18px;
-  border-radius:12px;
-  background:#211b0d;
-  border:1px solid #d5ad4e;
+ background:#211b0d;border:1px solid #c49a3e;
+ border-radius:12px;padding:17px;margin-top:18px
 }
 .result strong{
-  display:block;
-  font-size:25px;
-  margin-top:10px;
-  color:#ffe49a;
+ display:block;font-size:25px;color:#ffe49a;margin:9px
 }
-.note{color:#aaa;font-size:12px;line-height:2}
+.small{font-size:12px;color:#aaa;line-height:2}
+.admin{display:none}
 footer{padding:20px;color:#888;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
-  <div style="font-size:38px">💎</div>
-  <h1>ADYB AFGHAN 🇦🇫</h1>
-  <p>ماشین حساب تبدیل ارز به الماس ایمو</p>
-  <div class="clock" id="clock"></div>
+ <div class="logo">💎🇦🇫</div>
+ <h1>ADYB AFGHAN</h1>
+ <p>ماشین حساب تبدیل ارز به الماس ایمو</p>
+ <div id="clock"></div>
 </header>
 
 <div class="container">
+
 <div class="card">
+ <h2>💎 محاسبه الماس ایمو</h2>
 
-<h2>💎 محاسبه الماس ایمو</h2>
-
-<label>انتخاب ارز</label>
-<select id="currency">
+ <label>انتخاب ارز</label>
+ <select id="currency" onchange="loadRate()">
   <option value="EUR">یورو (EUR)</option>
   <option value="USD">دالر (USD)</option>
   <option value="TRY">لیر ترکیه (TRY)</option>
   <option value="IRR">تومان ایران (IRR)</option>
   <option value="AFN">افغانی (AFN)</option>
-</select>
+ </select>
 
-<label>مبلغ</label>
-<input id="amount" type="number" value="240" min="0">
+ <label>مبلغ</label>
+ <input id="amount" type="number" value="240" min="0" oninput="calculate()">
 
-<label>نرخ تبدیل ارز به دالر</label>
-<input id="rate" type="number" value="1.07" min="0" step="any">
+ <label>نرخ تبدیل به دالر</label>
+ <input id="rate" type="number" value="1.07" min="0" step="any" oninput="calculate()">
 
-<label>ضریب محاسبه الماس</label>
-<input id="factor" type="number" value="55" min="0" step="any">
+ <label>ضریب الماس</label>
+ <input id="factor" type="number" value="55" min="0" step="any" oninput="calculate()">
 
-<label>روش گرد کردن نتیجه</label>
-<select id="rounding">
+ <label>گرد کردن نتیجه</label>
+ <select id="rounding" onchange="calculate()">
   <option value="round">گرد کردن معمولی</option>
   <option value="floor">عدد پایین‌تر</option>
   <option value="ceil">عدد بالاتر</option>
   <option value="none">بدون گرد کردن</option>
-</select>
+ </select>
 
-<button onclick="calculate()">محاسبه الماس 💎</button>
+ <button onclick="calculate()">محاسبه 💎</button>
 
-<div class="result">
+ <div class="result">
   <div>مبلغ به دالر</div>
   <strong id="dollars">$0</strong>
-  <div style="margin-top:15px">تعداد الماس ایمو</div>
+  <div>تعداد الماس ایمو</div>
   <strong id="diamonds">💎 0</strong>
+ </div>
+
+ <button onclick="copyResult()">کاپی نتیجه</button>
+ <button class="dark" onclick="resetForm()">پاک کردن</button>
+ <p class="small">نرخ‌ها نمونه هستند و باید توسط مدیر به‌روز شوند.</p>
 </div>
 
-<button onclick="copyResult()">کاپی نتیجه</button>
-<button onclick="resetForm()" style="background:#333;color:#fff">پاک کردن</button>
+<div class="card">
+ <h2>⚙️ پنل مدیریت</h2>
+ <p class="small">برای تغییر نرخ ارزها و ضریب الماس وارد شوید.</p>
 
-<p class="note">
-نرخ ارز و ضریب را می‌توانید دستی تغییر دهید.
-نرخ‌های پیش‌فرض نمونه هستند و نرخ زنده بازار نیستند.
-</p>
+ <div id="login">
+  <input id="password" type="password" placeholder="رمز مدیریت">
+  <button onclick="login()">ورود به مدیریت</button>
+ </div>
 
+ <div class="admin" id="admin">
+  <h3>تنظیم نرخ ارزها</h3>
+
+  <label>یورو به دالر</label>
+  <input id="rEUR" type="number" step="any">
+
+  <label>دالر به دالر</label>
+  <input id="rUSD" type="number" step="any">
+
+  <label>لیر ترکیه به دالر</label>
+  <input id="rTRY" type="number" step="any">
+
+  <label>تومان ایران به دالر</label>
+  <input id="rIRR" type="number" step="any">
+
+  <label>افغانی به دالر</label>
+  <input id="rAFN" type="number" step="any">
+
+  <label>ضریب پیش‌فرض الماس</label>
+  <input id="defaultFactor" type="number" step="any">
+
+  <button onclick="saveSettings()">ذخیره تنظیمات</button>
+  <button class="dark" onclick="changePassword()">تغییر رمز مدیریت</button>
+  <button class="dark" onclick="logout()">خروج از مدیریت</button>
+ </div>
 </div>
+
 </div>
 
 <footer>
-ADYB AFGHAN 🇦🇫 | خدمات محاسبه الماس ایمو
+ADYB AFGHAN 🇦🇫<br>
+خدمات محاسبه الماس ایمو
 </footer>
 
 <script>
+const defaults={
+ EUR:1.07,
+ USD:1,
+ TRY:0.023,
+ IRR:0.000015,
+ AFN:0.014
+};
+
+let rates=JSON.parse(localStorage.getItem("adybRates"))||defaults;
+let adminPassword=localStorage.getItem("adybPassword")||"123456";
+let defaultFactor=Number(localStorage.getItem("adybFactor"))||55;
+
+function loadRate(){
+ const c=document.getElementById("currency").value;
+ document.getElementById("rate").value=rates[c];
+ calculate();
+}
+
 function calculate(){
-  const amount=Number(document.getElementById("amount").value);
-  const rate=Number(document.getElementById("rate").value);
-  const factor=Number(document.getElementById("factor").value);
-  const rounding=document.getElementById("rounding").value;
+ const amount=Number(document.getElementById("amount").value);
+ const rate=Number(document.getElementById("rate").value);
+ const factor=Number(document.getElementById("factor").value);
+ const mode=document.getElementById("rounding").value;
 
-  if(amount<0 || rate<0 || factor<0 ||
-     !Number.isFinite(amount*rate*factor)){
-    alert("لطفاً اعداد معتبر وارد کنید");
-    return;
+ if(amount<0||rate<0||factor<0||
+ !Number.isFinite(amount*rate*factor)){
+  return;
+ }
+
+ const usd=amount*rate;
+ let diamonds=usd*factor;
+
+ if(mode==="round") diamonds=Math.round(diamonds);
+ if(mode==="floor") diamonds=Math.floor(diamonds);
+ if(mode==="ceil") diamonds=Math.ceil(diamonds);
+
+ document.getElementById("dollars").textContent=
+ "$"+usd.toLocaleString("en-US",{maximumFractionDigits:4});
+
+ document.getElementById("diamonds").textContent=
+ "💎 "+diamonds.toLocaleString("en-US",{maximumFractionDigits:4});
+}
+
+function login(){
+ const p=document.getElementById("password").value;
+ if(p===adminPassword){
+  document.getElementById("login").style.display="none";
+  document.getElementById("admin").style.display="block";
+  document.getElementById("rEUR").value=rates.EUR;
+  document.getElementById("rUSD").value=rates.USD;
+  document.getElementById("rTRY").value=rates.TRY;
+  document.getElementById("rIRR").value=rates.IRR;
+  document.getElementById("rAFN").value=rates.AFN;
+  document.getElementById("defaultFactor").value=defaultFactor;
+ }else{
+  alert("رمز عبور اشتباه است");
+ }
+}
+
+function saveSettings(){
+ const keys=["EUR","USD","TRY","IRR","AFN"];
+ const newRates={};
+
+ for(const k of keys){
+  const v=Number(document.getElementById("r"+k).value);
+  if(!Number.isFinite(v)||v<=0){
+   alert("نرخ "+k+" معتبر نیست");return;
   }
+  newRates[k]=v;
+ }
 
-  const usd=amount*rate;
-  let diamonds=usd*factor;
+ const f=Number(document.getElementById("defaultFactor").value);
+ if(!Number.isFinite(f)||f<=0){
+  alert("ضریب الماس معتبر نیست");return;
+ }
 
-  if(rounding==="round") diamonds=Math.round(diamonds);
-  if(rounding==="floor") diamonds=Math.floor(diamonds);
-  if(rounding==="ceil") diamonds=Math.ceil(diamonds);
+ rates=newRates;
+ defaultFactor=f;
 
-  document.getElementById("dollars").textContent=
-    "$"+usd.toLocaleString("en-US",{maximumFractionDigits:4});
+ localStorage.setItem("adybRates",JSON.stringify(rates));
+ localStorage.setItem("adybFactor",String(defaultFactor));
 
-  document.getElementById("diamonds").textContent=
-    "💎 "+diamonds.toLocaleString("en-US",{maximumFractionDigits:4});
+ document.getElementById("factor").value=defaultFactor;
+ loadRate();
+ alert("تنظیمات ذخیره شد");
+}
+
+function changePassword(){
+ const old=prompt("رمز فعلی را وارد کنید");
+ if(old!==adminPassword){
+  alert("رمز فعلی اشتباه است");return;
+ }
+ const next=prompt("رمز جدید را وارد کنید");
+ if(!next||next.length<6){
+  alert("رمز باید حداقل ۶ حرف یا عدد باشد");return;
+ }
+ adminPassword=next;
+ localStorage.setItem("adybPassword",next);
+ alert("رمز جدید ذخیره شد");
+}
+
+function logout(){
+ document.getElementById("admin").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("password").value="";
 }
 
 function copyResult(){
-  const text=
-  "مبلغ به دالر: "+document.getElementById("dollars").textContent+
-  "\nتعداد الماس: "+document.getElementById("diamonds").textContent;
-
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(text)
-      .then(()=>alert("نتیجه کاپی شد"));
-  }else{
-    alert(text);
-  }
+ const t="مبلغ به دالر: "+document.getElementById("dollars").textContent+
+ "\nتعداد الماس: "+document.getElementById("diamonds").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(t).then(()=>alert("کاپی شد"));
+ }else{
+  alert(t);
+ }
 }
 
 function resetForm(){
-  document.getElementById("amount").value="";
-  document.getElementById("dollars").textContent="$0";
-  document.getElementById("diamonds").textContent="💎 0";
+ document.getElementById("amount").value="";
+ document.getElementById("dollars").textContent="$0";
+ document.getElementById("diamonds").textContent="💎 0";
 }
 
 function updateClock(){
-  document.getElementById("clock").textContent=
-    new Date().toLocaleString("fa-AF");
+ document.getElementById("clock").textContent=
+ new Date().toLocaleString("fa-AF");
 }
 
+document.getElementById("factor").value=defaultFactor;
+loadRate();
 setInterval(updateClock,1000);
 updateClock();
-calculate();
 </script>
-
 </body>
 </html>
