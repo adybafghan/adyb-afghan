@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADYB AFGHAN 🇦🇫</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#080808;
+  color:#f5d477;
+  text-align:center;
+}
+header{
+  padding:25px 12px;
+  background:linear-gradient(135deg,#17130a,#000);
+  border-bottom:2px solid #c69b35;
+}
+h1{margin:8px;font-size:27px}
+header p{color:#fff}
+.clock{color:#e6c46b;font-size:15px}
+.container{
+  max-width:500px;
+  margin:25px auto;
+  padding:20px;
+}
+.card{
+  background:#151515;
+  border:1px solid #a9812c;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 0 18px #9b782b33;
+}
+label{
+  display:block;
+  text-align:right;
+  margin:15px 0 7px;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #b38b38;
+  background:#080808;
+  color:#fff;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:13px;
+  margin-top:17px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#a77b20,#f2d47c);
+  color:#111;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.result{
+  margin-top:20px;
+  padding:18px;
+  border-radius:12px;
+  background:#211b0d;
+  border:1px solid #d5ad4e;
+}
+.result strong{
+  display:block;
+  font-size:25px;
+  margin-top:10px;
+  color:#ffe49a;
+}
+.note{color:#aaa;font-size:12px;line-height:2}
+footer{padding:20px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:38px">💎</div>
+  <h1>ADYB AFGHAN 🇦🇫</h1>
+  <p>ماشین حساب تبدیل ارز به الماس ایمو</p>
+  <div class="clock" id="clock"></div>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>💎 محاسبه الماس ایمو</h2>
+
+<label>انتخاب ارز</label>
+<select id="currency">
+  <option value="EUR">یورو (EUR)</option>
+  <option value="USD">دالر (USD)</option>
+  <option value="TRY">لیر ترکیه (TRY)</option>
+  <option value="IRR">تومان ایران (IRR)</option>
+  <option value="AFN">افغانی (AFN)</option>
+</select>
+
+<label>مبلغ</label>
+<input id="amount" type="number" value="240" min="0">
+
+<label>نرخ تبدیل ارز به دالر</label>
+<input id="rate" type="number" value="1.07" min="0" step="any">
+
+<label>ضریب محاسبه الماس</label>
+<input id="factor" type="number" value="55" min="0" step="any">
+
+<label>روش گرد کردن نتیجه</label>
+<select id="rounding">
+  <option value="round">گرد کردن معمولی</option>
+  <option value="floor">عدد پایین‌تر</option>
+  <option value="ceil">عدد بالاتر</option>
+  <option value="none">بدون گرد کردن</option>
+</select>
+
+<button onclick="calculate()">محاسبه الماس 💎</button>
+
+<div class="result">
+  <div>مبلغ به دالر</div>
+  <strong id="dollars">$0</strong>
+  <div style="margin-top:15px">تعداد الماس ایمو</div>
+  <strong id="diamonds">💎 0</strong>
+</div>
+
+<button onclick="copyResult()">کاپی نتیجه</button>
+<button onclick="resetForm()" style="background:#333;color:#fff">پاک کردن</button>
+
+<p class="note">
+نرخ ارز و ضریب را می‌توانید دستی تغییر دهید.
+نرخ‌های پیش‌فرض نمونه هستند و نرخ زنده بازار نیستند.
+</p>
+
+</div>
+</div>
+
+<footer>
+ADYB AFGHAN 🇦🇫 | خدمات محاسبه الماس ایمو
+</footer>
+
+<script>
+function calculate(){
+  const amount=Number(document.getElementById("amount").value);
+  const rate=Number(document.getElementById("rate").value);
+  const factor=Number(document.getElementById("factor").value);
+  const rounding=document.getElementById("rounding").value;
+
+  if(amount<0 || rate<0 || factor<0 ||
+     !Number.isFinite(amount*rate*factor)){
+    alert("لطفاً اعداد معتبر وارد کنید");
+    return;
+  }
+
+  const usd=amount*rate;
+  let diamonds=usd*factor;
+
+  if(rounding==="round") diamonds=Math.round(diamonds);
+  if(rounding==="floor") diamonds=Math.floor(diamonds);
+  if(rounding==="ceil") diamonds=Math.ceil(diamonds);
+
+  document.getElementById("dollars").textContent=
+    "$"+usd.toLocaleString("en-US",{maximumFractionDigits:4});
+
+  document.getElementById("diamonds").textContent=
+    "💎 "+diamonds.toLocaleString("en-US",{maximumFractionDigits:4});
+}
+
+function copyResult(){
+  const text=
+  "مبلغ به دالر: "+document.getElementById("dollars").textContent+
+  "\nتعداد الماس: "+document.getElementById("diamonds").textContent;
+
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text)
+      .then(()=>alert("نتیجه کاپی شد"));
+  }else{
+    alert(text);
+  }
+}
+
+function resetForm(){
+  document.getElementById("amount").value="";
+  document.getElementById("dollars").textContent="$0";
+  document.getElementById("diamonds").textContent="💎 0";
+}
+
+function updateClock(){
+  document.getElementById("clock").textContent=
+    new Date().toLocaleString("fa-AF");
+}
+
+setInterval(updateClock,1000);
+updateClock();
+calculate();
+</script>
+
+</body>
+</html>
