@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADYB AFGHAN 🇦🇫</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:#f5f5f5;
+ font-family:Tahoma,Arial,sans-serif;padding:16px;
+}
+.container{max-width:520px;margin:auto}
+header{text-align:center;padding:20px 10px}
+.logo{font-size:38px}
+h1{color:#e5b94f;margin:10px 0;font-size:26px}
+header p{color:#aaa;font-size:13px}
+.card{
+ background:#1b1b1b;border:1px solid #5b4721;
+ border-radius:15px;padding:17px;margin-bottom:14px;
+}
+.step{color:#e8bc59;font-weight:bold;margin-bottom:12px}
+label{display:block;color:#ccc;font-size:13px;margin:12px 0 7px}
+input,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #555;background:#292929;
+ color:white;font-size:17px;outline:none;
+}
+input:focus,select:focus{border-color:#e8bc59}
+.result{
+ background:#302716;border:1px solid #8a692c;
+ padding:15px;border-radius:12px;margin-top:12px;
+ text-align:center;
+}
+.result small{color:#e5c77d}
+.result strong{
+ display:block;color:#ffd66b;font-size:25px;
+ margin-top:9px;direction:ltr;overflow-wrap:anywhere
+}
+.equation{
+ direction:ltr;text-align:center;color:#fff;
+ font-size:17px;font-weight:bold;margin-top:12px
+}
+.final{
+ background:linear-gradient(135deg,#493718,#211a0d);
+ border:2px solid #d5a83f;text-align:center;
+ padding:22px 12px;border-radius:16px;margin-top:15px
+}
+.final small{color:#f3d48b;font-size:14px}
+.final strong{
+ display:block;font-size:32px;color:#ffdb75;
+ margin:12px 0;direction:ltr;overflow-wrap:anywhere
+}
+button{
+ width:100%;padding:13px;border:0;border-radius:10px;
+ background:#d8aa43;color:#17120a;font-weight:bold;
+ font-size:16px;margin-top:12px;cursor:pointer
+}
+button.secondary{background:#333;color:#fff;border:1px solid #666}
+.admin{display:none;margin-top:12px}
+.note{font-size:12px;color:#aaa;line-height:1.9}
+footer{text-align:center;color:#777;font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">💎 🇦🇫</div>
+ <h1>ADYB AFGHAN</h1>
+ <p>ماشین حساب تبدیل ارز به الماس ایمو</p>
+</header>
+
+<div class="card">
+ <div class="step">مرحله اول: تبدیل ارز به دالر</div>
+
+ <label>نوع ارز</label>
+ <select id="currency">
+  <option value="EUR">یورو (EUR)</option>
+  <option value="USD">دالر (USD)</option>
+  <option value="TRY">لیر ترکیه (TRY)</option>
+  <option value="IRR">تومان ایران (IRR)</option>
+  <option value="AFN">افغانی (AFN)</option>
+ </select>
+
+ <label>مبلغ مورد نظر</label>
+ <input id="amount" type="number" value="240" min="0" step="any">
+
+ <label>نرخ تبدیل هر واحد ارز به دالر</label>
+ <input id="rate" type="number" value="1.07" min="0" step="any">
+
+ <div class="result">
+  <small>مبلغ تبدیل‌شده به دالر</small>
+  <strong id="dollarResult">256 $</strong>
+  <div class="equation" id="firstEquation">240 × 1.07 = 256</div>
+ </div>
+</div>
+
+<div class="card">
+ <div class="step">مرحله دوم: تبدیل دالر به الماس</div>
+
+ <label>ضریب الماس (۵۵ یعنی ۵۵ هزار)</label>
+ <input id="multiplier" type="number" value="55" min="0" step="any">
+
+ <div class="result">
+  <small>محاسبه تعداد الماس</small>
+  <div class="equation" id="secondEquation">256 × 55 = 14080</div>
+ </div>
+</div>
+
+<div class="final">
+ <small>💎 تعداد نهایی الماس قابل ارسال 💎</small>
+ <strong id="diamondResult">14,080</strong>
+ <small>الماس ایمو</small>
+</div>
+
+<button onclick="copyResult()">کاپی نتیجه محاسبه</button>
+
+<button class="secondary" onclick="resetCalculator()">پاک کردن محاسبه</button>
+
+<div class="card" style="margin-top:20px">
+ <div class="step">⚙️ تنظیمات مدیریت</div>
+ <button class="secondary" onclick="showLogin()">ورود به پنل مدیریت</button>
+
+ <div class="admin" id="adminPanel">
+  <label>رمز مدیریت</label>
+  <input id="password" type="password" placeholder="رمز مدیریت">
+
+  <button onclick="login()">ورود</button>
+
+  <div id="settings" style="display:none">
+   <div class="step" style="margin-top:20px">تنظیم نرخ ارزها</div>
+
+   <label>یورو به دالر</label>
+   <input id="adminEUR" type="number" step="any">
+
+   <label>دالر به دالر</label>
+   <input id="adminUSD" type="number" step="any">
+
+   <label>لیر ترکیه به دالر</label>
+   <input id="adminTRY" type="number" step="any">
+
+   <label>تومان به دالر</label>
+   <input id="adminIRR" type="number" step="any">
+
+   <label>افغانی به دالر</label>
+   <input id="adminAFN" type="number" step="any">
+
+   <label>ضریب پیش‌فرض الماس (مثلاً ۵۵ یا ۵۶)</label>
+   <input id="adminMultiplier" type="number" step="any">
+
+   <label>رمز جدید مدیریت</label>
+   <input id="newPassword" type="password" placeholder="در صورت نیاز رمز جدید">
+
+   <button onclick="saveSettings()">ذخیره تنظیمات</button>
+   <button class="secondary" onclick="logout()">خروج از مدیریت</button>
+  </div>
+ </div>
+</div>
+
+<p class="note">
+توجه: نرخ‌های اولیه نمونه هستند و نرخ زنده بازار نیستند.
+نرخ‌ها و ضریب را مطابق قیمت روز خود تنظیم کنید.
+</p>
+
+<footer>ADYB AFGHAN 🇦🇫 | Diamond Calculator 💎</footer>
+</div>
+
+<script>
+const defaults = {
+ EUR:1.07,
+ USD:1,
+ TRY:0.023,
+ IRR:0.000015,
+ AFN:0.014,
+ multiplier:55,
+ password:"123456"
+};
+
+let config;
+
+try{
+ config=JSON.parse(localStorage.getItem("adybSettings")) || defaults;
+}catch(e){
+ config={...defaults};
+}
+
+function formatNumber(n){
+ return Number(n).toLocaleString("en-US",{
+  maximumFractionDigits:2
+ });
+}
+
+function calculate(){
+ const currency=document.getElementById("currency").value;
+ const amount=Number(document.getElementById("amount").value);
+ const rate=Number(document.getElementById("rate").value);
+ const multiplier=Number(document.getElementById("multiplier").value);
+
+ if(!Number.isFinite(amount)||!Number.isFinite(rate)||
+ !Number.isFinite(multiplier)||amount<0||rate<0||multiplier<0){
+  return;
+ }
+
+ // برای مطابقت با مثال، مبلغ دالر به عدد صحیح پایین گرد می‌شود.
+ const exactDollar=amount*rate;
+ const dollar=Math.floor(exactDollar);
+ const diamonds=dollar*multiplier;
+
+ document.getElementById("dollarResult").textContent=
+  formatNumber(dollar)+" $";
+
+ document.getElementById("firstEquation").textContent=
+  formatNumber(amount)+" × "+formatNumber(rate)+" = "+formatNumber(dollar);
+
+ document.getElementById("secondEquation").textContent=
+  formatNumber(dollar)+" × "+formatNumber(multiplier)+" = "+formatNumber(diamonds);
+
+ document.getElementById("diamondResult").textContent=
+  formatNumber(diamonds);
+}
+
+function updateRate(){
+ const currency=document.getElementById("currency").value;
+ document.getElementById("rate").value=config[currency];
+ calculate();
+}
+
+document.getElementById("currency").addEventListener("change",updateRate);
+
+["amount","rate","multiplier"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",calculate);
+});
+
+function resetCalculator(){
+ document.getElementById("amount").value=0;
+ calculate();
+}
+
+function copyResult(){
+ const amount=document.getElementById("amount").value;
+ const currency=document.getElementById("currency").value;
+ const dollar=document.getElementById("dollarResult").textContent;
+ const multiplier=document.getElementById("multiplier").value;
+ const diamonds=document.getElementById("diamondResult").textContent;
+
+ const result=
+ "ADYB AFGHAN 🇦🇫\n"+
+ "مبلغ: "+amount+" "+currency+"\n"+
+ "مبلغ به دالر: "+dollar+"\n"+
+ "ضریب الماس: "+multiplier+" هزار\n"+
+ "تعداد نهایی الماس: "+diamonds+" 💎";
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(result)
+   .then(()=>alert("نتیجه کاپی شد"))
+   .catch(()=>alert(result));
+ }else{
+  alert(result);
+ }
+}
+
+function showLogin(){
+ document.getElementById("adminPanel").style.display="block";
+}
+
+function login(){
+ const pass=document.getElementById("password").value;
+ if(pass!==config.password){
+  alert("رمز عبور اشتباه است");
+  return;
+ }
+
+ document.getElementById("settings").style.display="block";
+ document.getElementById("adminEUR").value=config.EUR;
+ document.getElementById("adminUSD").value=config.USD;
+ document.getElementById("adminTRY").value=config.TRY;
+ document.getElementById("adminIRR").value=config.IRR;
+ document.getElementById("adminAFN").value=config.AFN;
+ document.getElementById("adminMultiplier").value=config.multiplier;
+}
+
+function saveSettings(){
+ const fields=["EUR","USD","TRY","IRR","AFN","multiplier"];
+ const newConfig={...config};
+
+ for(const key of fields){
+  const value=Number(document.getElementById("admin"+key).value);
+  if(!Number.isFinite(value)||value<0){
+   alert("لطفاً تمام نرخ‌ها را درست وارد کنید");
+   return;
+  }
+  newConfig[key]=value;
+ }
+
+ const newPass=document.getElementById("newPassword").value;
+ if(newPass.trim()!=="") newConfig.password=newPass;
+
+ config=newConfig;
+ localStorage.setItem("adybSettings",JSON.stringify(config));
+
+ document.getElementById("multiplier").value=config.multiplier;
+ updateRate();
+
+ alert("تنظیمات ذخیره شد");
+}
+
+function logout(){
+ document.getElementById("settings").style.display="none";
+ document.getElementById("password").value="";
+ document.getElementById("adminPanel").style.display="none";
+}
+
+document.getElementById("multiplier").value=config.multiplier;
+updateRate();
+calculate();
+</script>
+</body>
+</html>
