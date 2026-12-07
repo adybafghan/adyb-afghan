@@ -5,130 +5,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADYB AFGHAN MERCHANT FA TEAM</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:13px;background:#0d0d0d;color:#fff;
- font-family:Tahoma,Arial,sans-serif
-}
+body{margin:0;padding:13px;background:#0d0d0d;color:#fff;font-family:Tahoma,Arial,sans-serif}
 .container{max-width:560px;margin:auto}
 header{text-align:center;padding:20px 5px}
-.logo{
- font-size:48px;display:inline-block;
- animation:float 2.5s ease-in-out infinite;
- filter:drop-shadow(0 0 12px #e9c16a)
-}
-h1{
- color:#ffdc79;font-size:26px;margin:10px 0;
- letter-spacing:2px;
- animation:glow 2s infinite alternate,titleMove 4s infinite;
-}
-.fa-title{
- color:#f2d58f;font-size:13px;line-height:2;
- animation:words 5s ease-in-out infinite
-}
+.logo{font-size:48px;display:inline-block;animation:float 2.5s ease-in-out infinite;filter:drop-shadow(0 0 12px #e9c16a)}
+h1{color:#ffdc79;font-size:26px;margin:10px 0;letter-spacing:2px;animation:glow 2s infinite alternate,titleMove 4s infinite}
+.fa-title{color:#f2d58f;font-size:13px;line-height:2;animation:words 5s ease-in-out infinite}
 .en-title{color:#ccc;font-size:12px;line-height:2}
-@keyframes float{
- 0%,100%{transform:translateY(0) rotate(-4deg)}
- 50%{transform:translateY(-9px) rotate(4deg)}
-}
-@keyframes glow{
- from{text-shadow:0 0 5px #d8aa43}
- to{text-shadow:0 0 20px #ffdc79,0 0 30px #a77a22}
-}
-@keyframes titleMove{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.035)}
-}
-@keyframes words{
- 0%,100%{transform:scaleY(1);opacity:1}
- 45%{transform:scaleY(.08);opacity:.2}
- 65%{transform:scaleY(1);opacity:1}
-}
-.clock{
- background:#211b10;border:1px solid #735a2d;
- border-radius:14px;padding:13px;margin-top:15px
-}
-.clock strong{
- display:block;color:#ffdc79;font-size:23px;direction:ltr
-}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes glow{from{text-shadow:0 0 5px #d8aa43}to{text-shadow:0 0 20px #ffdc79,0 0 30px #a77a22}}
+@keyframes titleMove{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes words{0%,100%{transform:scaleY(1);opacity:1}45%{transform:scaleY(.08);opacity:.2}65%{transform:scaleY(1);opacity:1}}
+.clock{background:#211b10;border:1px solid #735a2d;border-radius:14px;padding:13px;margin-top:15px}
+.clock strong{display:block;color:#ffdc79;font-size:23px;direction:ltr}
 .clock span{display:block;color:#ddd;font-size:12px;margin-top:7px}
-.rateTicker{
- overflow:hidden;white-space:nowrap;
- border:1px solid #80632c;border-radius:12px;
- background:#211b10;padding:13px 0;margin:14px 0
-}
-.tickerTrack{
- display:inline-flex;gap:35px;width:max-content;
- animation:tickerMove 35s linear infinite
-}
-.tickerTrack span{color:#ffdc79;font-size:12px;direction:rtl}
+.rateTicker{overflow:hidden;white-space:nowrap;border:1px solid #80632c;border-radius:12px;background:#211b10;padding:13px 0;margin:14px 0}
+.tickerTrack{display:inline-flex;gap:35px;width:max-content;animation:tickerMove 35s linear infinite}
+.tickerTrack span{color:#ffdc79;font-size:12px;direction:ltr}
 .rateTicker:hover .tickerTrack{animation-play-state:paused}
-@keyframes tickerMove{
- from{transform:translateX(0)}
- to{transform:translateX(50%)}
-}
-.card{
- background:#1b1b1b;border:1px solid #665025;
- border-radius:16px;padding:16px;margin-bottom:15px;
- box-shadow:0 4px 15px #0007;
- transition:.3s
-}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.card{background:#1b1b1b;border:1px solid #665025;border-radius:16px;padding:16px;margin-bottom:15px;box-shadow:0 4px 15px #0007;transition:.3s}
 .card:active{transform:scale(.985);border-color:#ffdc79}
-.heading{
- color:#e9c16a;font-weight:bold;font-size:16px;margin-bottom:14px
-}
-.number{
- display:inline-block;background:#d8aa43;color:#17120a;
- border-radius:50%;width:28px;height:28px;
- text-align:center;line-height:28px;margin-left:6px
-}
+.heading{color:#e9c16a;font-weight:bold;font-size:16px;margin-bottom:14px}
+.number{display:inline-block;background:#d8aa43;color:#17120a;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-left:6px}
 label{display:block;color:#ccc;font-size:13px;margin:13px 0 7px}
-input,select{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #555;background:#292929;
- color:white;font-size:15px;outline:none
-}
-input:focus,select:focus{
- border-color:#e8bd59;box-shadow:0 0 12px #e8bd5933
-}
-.result{
- background:#302716;border:1px solid #80632c;
- padding:14px;border-radius:12px;margin-top:12px;text-align:center
-}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #555;background:#292929;color:white;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#e8bd59;box-shadow:0 0 12px #e8bd5933}
+.result{background:#302716;border:1px solid #80632c;padding:14px;border-radius:12px;margin-top:12px;text-align:center}
 .result small{color:#e8ce91}
-.result strong{
- display:block;color:#ffdc79;font-size:23px;
- margin-top:8px;direction:ltr;overflow-wrap:anywhere
-}
-.equation{
- direction:ltr;text-align:center;color:#fff;
- font-size:14px;margin-top:10px;overflow-wrap:anywhere
-}
-.rate-row{
- display:flex;justify-content:space-between;gap:8px;
- padding:10px 2px;border-bottom:1px solid #383838;
- font-size:12px
-}
-.rate-row b{color:#f2ce7b;direction:ltr}
-.final{
- background:linear-gradient(135deg,#493718,#211a0d);
- border:2px solid #d5a83f;text-align:center;
- padding:22px 12px;border-radius:16px;margin:15px 0
-}
-.final strong{
- display:block;font-size:34px;color:#ffdc79;
- margin:12px 0;direction:ltr;overflow-wrap:anywhere
-}
+.result strong{display:block;color:#ffdc79;font-size:23px;margin-top:8px;direction:ltr;overflow-wrap:anywhere}
+.equation{direction:ltr;text-align:center;color:#fff;font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+.rate-row{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;border-bottom:1px solid #383838;font-size:12px}
+.rate-row b{color:#f2ce7b;direction:ltr;text-align:left}
+.final{background:linear-gradient(135deg,#493718,#211a0d);border:2px solid #d5a83f;text-align:center;padding:22px 12px;border-radius:16px;margin:15px 0}
+.final strong{display:block;font-size:34px;color:#ffdc79;margin:12px 0;direction:ltr;overflow-wrap:anywhere}
 .final small{color:#f3d48b}
-button,.linkbtn{
- display:block;width:100%;padding:14px;border:0;
- border-radius:10px;background:#d8aa43;color:#17120a;
- font-weight:bold;font-size:14px;margin-top:11px;
- text-align:center;text-decoration:none;cursor:pointer;
- transition:all .25s ease
-}
+button,.linkbtn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:#d8aa43;color:#17120a;font-weight:bold;font-size:14px;margin-top:11px;text-align:center;text-decoration:none;cursor:pointer;transition:all .25s ease}
 button:active,.linkbtn:active{transform:scale(.96);filter:brightness(1.2)}
 button:hover,.linkbtn:hover{filter:brightness(1.15)}
 .whatsapp{background:#20bd5a;color:white}
@@ -136,56 +50,33 @@ button:hover,.linkbtn:hover{filter:brightness(1.15)}
 .secondary{background:#333;color:#fff;border:1px solid #666}
 .note{font-size:12px;color:#aaa;line-height:2}
 .status{font-size:11px;color:#aaa;line-height:2;margin-top:8px}
-.imoBox{
- border:1px solid #d5a83f;border-radius:16px;
- padding:17px;text-align:center;
- background:linear-gradient(145deg,#292012,#171717);
- margin-bottom:15px
-}
-.imoLogo{
- width:76px;height:76px;margin:auto;border-radius:22px;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#35d5e8,#087eaa);
- color:white;font-size:25px;font-weight:bold;
- box-shadow:0 0 18px #1598bd;animation:pulse 2s infinite
-}
-@keyframes pulse{
- 0%,100%{box-shadow:0 0 8px #1598bd}
- 50%{box-shadow:0 0 25px #35d5e8}
-}
-.imoPrices{
- display:none;margin-top:15px;padding:14px;
- border:1px dashed #b58b3d;border-radius:12px;background:#171717
-}
+.converter{border:1px solid #d5a83f;background:linear-gradient(145deg,#292012,#171717)}
+.converter-title{text-align:center;color:#ffdc79;font-size:20px;margin:5px 0 15px}
+.converter-result{background:#302716;border:1px solid #80632c;border-radius:12px;padding:13px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.converter-result .currency-name{font-size:13px;color:#eee}
+.converter-result .currency-value{font-size:18px;color:#ffdc79;font-weight:bold;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.converter-result .flag{font-size:23px;margin-left:6px}
+.converter-status{font-size:11px;color:#aaa;margin-top:12px;line-height:2}
+.imoBox{border:1px solid #d5a83f;border-radius:16px;padding:17px;text-align:center;background:linear-gradient(145deg,#292012,#171717);margin-bottom:15px}
+.imoLogo{width:76px;height:76px;margin:auto;border-radius:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#35d5e8,#087eaa);color:white;font-size:25px;font-weight:bold;box-shadow:0 0 18px #1598bd;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px #1598bd}50%{box-shadow:0 0 25px #35d5e8}}
+.imoPrices{display:none;margin-top:15px;padding:14px;border:1px dashed #b58b3d;border-radius:12px;background:#171717}
 .imoPrices.show{display:block;animation:openPanel .5s ease}
-@keyframes openPanel{
- from{opacity:0;transform:translateY(-12px)}
- to{opacity:1;transform:translateY(0)}
-}
-.price-item{
- display:flex;justify-content:space-between;
- padding:10px;border-bottom:1px solid #444;
- font-size:13px
-}
+@keyframes openPanel{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.price-item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #444;font-size:13px}
 .admin{display:none;margin-top:12px}
 .adminSettings{display:none}
 footer{text-align:center;color:#aaa;font-size:12px;padding:18px;line-height:2}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <header>
  <div class="logo">💎 🇦🇫</div>
  <h1>ADYB AFGHAN</h1>
- <div class="fa-title">
- 🇮🇷 ادیب افغان، نماینده فروشنده‌های بخش فارسی‌زبان 🇦🇫
- </div>
- <div class="en-title">
- 🇮🇷 ADYB AFGHAN MERCHANT FA TEAM 🇦🇫
- </div>
-
+ <div class="fa-title">🇮🇷 ادیب افغان، نماینده فروشنده‌های بخش فارسی‌زبان 🇦🇫</div>
+ <div class="en-title">🇮🇷 ADYB AFGHAN MERCHANT FA TEAM 🇦🇫</div>
  <div class="clock">
   <strong id="clock">--:--:--</strong>
   <span id="date">تاریخ اروپا</span>
@@ -193,43 +84,60 @@ footer{text-align:center;color:#aaa;font-size:12px;padding:18px;line-height:2}
  </div>
 </header>
 
-<!-- نوار متحرک نرخ ارز -->
 <div class="rateTicker">
- <div class="tickerTrack" id="tickerTrack">
-  <span>💵 نرخ ارز در حال دریافت...</span>
- </div>
+ <div class="tickerTrack" id="tickerTrack"><span>💵 در حال دریافت نرخ ارز...</span></div>
 </div>
 
-<!-- نرخ ارز -->
+<!-- نرخ ارز آنلاین -->
 <div class="card">
- <div class="heading">🌐 نرخ ارز کشورها</div>
-
- <div class="rate-row">
-  <span>۱ دالر به یورو</span><b id="liveEUR">--</b>
- </div>
- <div class="rate-row">
-  <span>۱ دالر به لیر ترکیه</span><b id="liveTRY">--</b>
- </div>
- <div class="rate-row">
-  <span>۱ دالر به افغانی</span><b id="liveAFN">--</b>
- </div>
- <div class="rate-row">
-  <span>۱ دالر به تومان</span><b id="liveIRR">--</b>
- </div>
- <div class="rate-row">
-  <span>۱ یورو به لیر</span><b id="liveEURTRY">--</b>
- </div>
-
- <div class="status" id="rateStatus">
- در حال اتصال به منبع نرخ ارز...
- </div>
-
- <button class="secondary" onclick="loadOnlineRates()">
- 🔄 تازه‌سازی نرخ‌ها
- </button>
+ <div class="heading">🌐 نرخ آنلاین ارز کشورها</div>
+ <div class="rate-row"><span>۱ دالر به یورو</span><b id="liveEUR">--</b></div>
+ <div class="rate-row"><span>۱ دالر به لیر ترکیه</span><b id="liveTRY">--</b></div>
+ <div class="rate-row"><span>۱ دالر به افغانی</span><b id="liveAFN">--</b></div>
+ <div class="rate-row"><span>۱ دالر به تومان</span><b id="liveIRR">--</b></div>
+ <div class="rate-row"><span>۱ یورو به لیر</span><b id="liveEURTRY">--</b></div>
+ <div class="status" id="rateStatus">در حال اتصال به منبع نرخ ارز...</div>
+ <button class="secondary" onclick="loadOnlineRates()">🔄 تازه‌سازی نرخ‌ها</button>
 </div>
 
-<!-- نرخ‌های اعلام‌شده -->
+<!-- ماشین حساب تبدیل ارز مشابه Converter Neo -->
+<div class="card converter">
+ <div class="heading">🌍 تبدیل هم‌زمان چند ارز</div>
+ <div class="converter-title">💱 CURRENCY CONVERTER</div>
+
+ <label>مبلغ مورد نظر را وارد کنید</label>
+ <input id="converterAmount" type="number" min="0" step="any" value="100">
+
+ <label>ارز مبدأ را انتخاب کنید</label>
+ <select id="converterFrom">
+  <option value="USD">🇺🇸 دالر آمریکا (USD)</option>
+  <option value="EUR">🇪🇺 یورو (EUR)</option>
+  <option value="TRY">🇹🇷 لیر ترکیه (TRY)</option>
+  <option value="AFN">🇦🇫 افغانی (AFN)</option>
+  <option value="IRR">🇮🇷 تومان (Toman)</option>
+ </select>
+
+ <div class="converter-result">
+  <div class="currency-name"><span class="flag">🇹🇷</span> لیر ترکیه (TRY)</div>
+  <div class="currency-value" id="convertTRY">--</div>
+ </div>
+ <div class="converter-result">
+  <div class="currency-name"><span class="flag">🇪🇺</span> یورو (EUR)</div>
+  <div class="currency-value" id="convertEUR">--</div>
+ </div>
+ <div class="converter-result">
+  <div class="currency-name"><span class="flag">🇦🇫</span> افغانی (AFN)</div>
+  <div class="currency-value" id="convertAFN">--</div>
+ </div>
+ <div class="converter-result">
+  <div class="currency-name"><span class="flag">🇮🇷</span> تومان (IRT)</div>
+  <div class="currency-value" id="convertIRR">--</div>
+ </div>
+
+ <div class="converter-status" id="converterStatus">برای نمایش نتیجه، نرخ آنلاین باید دریافت شود.</div>
+ <button class="secondary" onclick="calculateConverter()">🔄 محاسبه دوباره</button>
+</div>
+
 <div class="card">
  <div class="heading">💱 نرخ خرید و فروش اعلام‌شده</div>
  <div class="rate-row"><span>خرید دالر به لیر</span><b id="buyRateDisplay">50.974 TRY</b></div>
@@ -238,29 +146,20 @@ footer{text-align:center;color:#aaa;font-size:12px;padding:18px;line-height:2}
  <p class="note">این نرخ‌ها نرخ‌های اعلام‌شده هستند و از نرخ مرجع آنلاین جدا می‌باشند.</p>
 </div>
 
-<!-- بخش اختصاصی الماس ایمو -->
 <div class="imoBox">
  <div class="imoLogo">imo</div>
  <h2 style="color:#ffdc79">💎 الماس ایمو</h2>
  <p class="note">بخش اختصاصی قیمت‌ها و خرید الماس ایمو</p>
-
  <button onclick="toggleImoPrices()">💎 مشاهده قیمت‌های الماس ایمو</button>
-
  <div class="imoPrices" id="imoPrices">
   <h3 style="color:#ffdc79">جدول قیمت الماس ایمو</h3>
   <p class="note">قیمت‌ها بعد از دریافت جدول شما اضافه می‌شوند.</p>
-  <div id="imoPriceList">
-   <div class="price-item">
-    <span>قیمت‌ها</span><b>به‌زودی</b>
-   </div>
-  </div>
+  <div id="imoPriceList"><div class="price-item"><span>قیمت‌ها</span><b>به‌زودی</b></div></div>
  </div>
 </div>
 
-<!-- بخش اول -->
 <div class="card">
- <div class="heading"><span class="number">1</span> انتخاب پول و مبلغ</div>
-
+ <div class="heading"><span class="number">1</span> انتخاب پول و مبلغ سفارش</div>
  <label>نوع ارز را انتخاب کنید</label>
  <select id="currency">
   <option value="EUR">یورو (EUR) €</option>
@@ -269,119 +168,79 @@ footer{text-align:center;color:#aaa;font-size:12px;padding:18px;line-height:2}
   <option value="AFN">افغانی (AFN)</option>
   <option value="IRR">تومان ایران</option>
  </select>
-
  <label>مبلغ پول</label>
  <input id="amount" type="number" min="0" step="any" value="240">
 </div>
 
-<!-- بخش دوم -->
 <div class="card">
  <div class="heading"><span class="number">2</span> محاسبه ارز و الماس</div>
-
  <label>نرخ تبدیل به دالر</label>
  <input id="rate" type="number" step="any" value="1.07">
-
  <div class="result">
   <small>مبلغ تبدیل‌شده به دالر</small>
   <strong id="dollarResult">256 USD</strong>
   <div class="equation" id="firstEquation">240 × 1.07 = 256</div>
  </div>
-
  <label>ضریب الماس هر دالر</label>
  <input id="multiplier" type="number" value="55" min="0" step="any">
-
  <div class="result">
   <small>محاسبه دالر به الماس</small>
   <div class="equation" id="secondEquation">256 × 55 = 14080</div>
  </div>
 </div>
 
-<!-- بخش سوم -->
 <div class="card">
  <div class="heading"><span class="number">3</span> مشخصات اکانت مشتری</div>
-
  <label>اسم اکانت ایمو</label>
  <input id="accountName" type="text" placeholder="نام صاحب اکانت">
-
  <label>آیدی اکانت ایمو</label>
  <input id="accountId" type="text" placeholder="آیدی ایمو را وارد کنید">
-
  <label>شماره واتساپ مشتری با کد کشور</label>
  <input id="customerPhone" type="tel" placeholder="مثلاً 4917612345678">
-
  <p class="note">شماره واتساپ را همراه با کد کشور وارد کنید؛ بدون علامت +.</p>
 </div>
 
-<!-- بخش چهارم -->
 <div class="card">
  <div class="heading"><span class="number">4</span> تکمیل و ارسال سفارش</div>
-
  <div class="final">
   <small>💎 تعداد نهایی الماس قابل ارسال 💎</small>
   <strong id="diamondResult">14,080</strong>
   <small>الماس ایمو</small>
  </div>
-
- <button class="whatsapp" onclick="sendCustomerOrder()">
- 📲 ارسال تمام مشخصات به واتساپ مشتری
- </button>
-
- <button class="whatsapp" onclick="sendProcessingMessage()">
- ✅ ارسال پیام «الماس شما در حال ارسال است»
- </button>
-
- <button onclick="sendSellerOrder()">
- 📩 ارسال سفارش به واتساپ فروشنده
- </button>
-
- <a class="linkbtn blue" href="https://s.imoim.net/X0vL32" target="_blank" rel="noopener">
- 💎 ورود به حساب مرچنت ادیب افغان در imo
- </a>
-
- <p class="note">
- بعد از باز کردن حساب مرچنت، اکانت مشتری را در imo پیدا کنید و الماس را دستی ارسال نمایید.
- </p>
+ <button class="whatsapp" onclick="sendCustomerOrder()">📲 ارسال تمام مشخصات به واتساپ مشتری</button>
+ <button class="whatsapp" onclick="sendProcessingMessage()">✅ ارسال پیام «الماس شما در حال ارسال است»</button>
+ <button onclick="sendSellerOrder()">📩 ارسال سفارش به واتساپ فروشنده</button>
+ <a class="linkbtn blue" href="https://s.imoim.net/X0vL32" target="_blank" rel="noopener">💎 ورود به حساب مرچنت ادیب افغان در imo</a>
+ <p class="note">بعد از باز کردن حساب مرچنت، اکانت مشتری را در imo پیدا کنید و الماس را دستی ارسال نمایید.</p>
 </div>
 
-<!-- پنل مدیریت -->
 <div class="card">
  <div class="heading">⚙️ پنل مدیریت سایت</div>
  <button class="secondary" onclick="showLogin()">ورود به تنظیمات مدیریت</button>
-
  <div class="admin" id="adminPanel">
   <label>رمز مدیریت</label>
   <input id="password" type="password" placeholder="رمز مدیریت">
   <button onclick="login()">ورود</button>
-
   <div class="adminSettings" id="settings">
-   <label>۱ یورو به دالر</label>
+   <label>۱ یورو به دالر (نرخ دستی)</label>
    <input id="adminEUR" type="number" step="any">
-
-   <label>۱ دالر به لیر</label>
+   <label>۱ دالر به لیر (نرخ دستی)</label>
    <input id="adminTRY" type="number" step="any">
-
    <label>۱ دالر به افغانی</label>
    <input id="adminAFN" type="number" step="any">
-
    <label>۱ دالر به تومان</label>
    <input id="adminIRR" type="number" step="any">
-
    <label>ضریب الماس هر دالر</label>
    <input id="adminMultiplier" type="number" step="any">
-
    <hr>
    <label>خرید دالر به لیر</label>
    <input id="adminBuyTRY" type="number" step="any">
-
    <label>فروش دالر به لیر</label>
    <input id="adminSellTRY" type="number" step="any">
-
    <label>یورو به لیر</label>
    <input id="adminEURTRY" type="number" step="any">
-
    <label>رمز جدید مدیریت</label>
    <input id="newPassword" type="password">
-
    <button onclick="saveSettings()">ذخیره تنظیمات</button>
    <button class="secondary" onclick="logout()">خروج از مدیریت</button>
   </div>
@@ -394,7 +253,6 @@ footer{text-align:center;color:#aaa;font-size:12px;padding:18px;line-height:2}
  واتساپ فروشنده: +49 176 44523561<br>
  💎 ADYB AFGHAN 💎
 </footer>
-
 </div>
 
 <script>
@@ -402,43 +260,26 @@ const SELLER_PHONE="4917644523561";
 const MERCHANT_LINK="https://s.imoim.net/X0vL32";
 
 const DEFAULTS={
- EUR:1.07,
- USD:1,
- TRY:51,
- AFN:64,
- IRR:100000,
- multiplier:55,
- buyTRY:50.974,
- sellTRY:51.029,
- EURTRY:55.791,
- password:"123456"
+ EUR:1.07,USD:1,TRY:51,AFN:64,IRR:100000,
+ multiplier:55,buyTRY:50.974,sellTRY:51.029,
+ EURTRY:55.791,password:"123456"
 };
 
 let config;
 try{
  config={...DEFAULTS,...JSON.parse(localStorage.getItem("adybSettings")||"{}")};
-}catch(e){
- config={...DEFAULTS};
-}
+}catch(e){config={...DEFAULTS};}
 
 let onlineRates=null;
+let converterRates=null;
 let onlineDate="";
 
-/* ساعت و تاریخ اروپا */
 function updateClock(){
  const now=new Date();
  document.getElementById("clock").textContent=
- new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Europe/Berlin",
-  hour:"2-digit",minute:"2-digit",second:"2-digit",
-  hour12:false
- }).format(now);
-
+ new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
  document.getElementById("date").textContent=
- new Intl.DateTimeFormat("fa-IR",{
-  timeZone:"Europe/Berlin",
-  weekday:"long",year:"numeric",month:"long",day:"numeric"
- }).format(now);
+ new Intl.DateTimeFormat("fa-IR",{timeZone:"Europe/Berlin",weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);
 }
 updateClock();
 setInterval(updateClock,1000);
@@ -447,7 +288,6 @@ function fmt(n,d=3){
  return Number(n).toLocaleString("en-US",{maximumFractionDigits:d});
 }
 
-/* نمایش نوار نرخ */
 function updateTicker(r){
  const items=[
   "💵 1 USD = "+fmt(r.EUR,5)+" EUR",
@@ -465,66 +305,105 @@ function updateTicker(r){
  });
 }
 
-/* نرخ‌های آنلاین */
+/* دریافت نرخ آنلاین */
 async function loadOnlineRates(){
- document.getElementById("rateStatus").textContent=
- "در حال دریافت نرخ‌های آنلاین...";
-
+ document.getElementById("rateStatus").textContent="در حال دریافت نرخ‌های آنلاین...";
  try{
-  const response=await fetch(
-   "https://open.er-api.com/v6/latest/USD",
-   {cache:"no-store"}
-  );
+  const response=await fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"});
   if(!response.ok)throw new Error("Network error");
-
   const data=await response.json();
   if(data.result!=="success")throw new Error("Rate service error");
 
   const r=data.rates;
   if(!r.EUR||!r.TRY||!r.AFN||!r.IRR)throw new Error("Missing rates");
 
+  /* نرخ‌ها بر اساس یک دالر */
+  converterRates={
+   USD:1,
+   EUR:r.EUR,
+   TRY:r.TRY,
+   AFN:r.AFN,
+   IRR:r.IRR/10
+  };
+
+  /* نرخ‌های لازم برای ماشین‌حساب سفارش */
   onlineRates={
    EUR:1/r.EUR,
+   USD:1,
    TRY:r.TRY,
    AFN:r.AFN,
    IRR:r.IRR/10,
    EURTRY:r.TRY/r.EUR
   };
+
   onlineDate=data.time_last_update_utc||"";
 
-  document.getElementById("liveEUR").textContent=fmt(onlineRates.EUR,5)+" EUR";
-  document.getElementById("liveTRY").textContent=fmt(onlineRates.TRY)+" TRY";
-  document.getElementById("liveAFN").textContent=fmt(onlineRates.AFN)+" AFN";
-  document.getElementById("liveIRR").textContent=fmt(onlineRates.IRR,2)+" Toman";
-  document.getElementById("liveEURTRY").textContent=fmt(onlineRates.EURTRY)+" TRY";
+  document.getElementById("liveEUR").textContent=fmt(r.EUR,5)+" EUR";
+  document.getElementById("liveTRY").textContent=fmt(r.TRY)+" TRY";
+  document.getElementById("liveAFN").textContent=fmt(r.AFN)+" AFN";
+  document.getElementById("liveIRR").textContent=fmt(r.IRR/10,2)+" Toman";
+  document.getElementById("liveEURTRY").textContent=fmt(r.TRY/r.EUR)+" TRY";
 
-  updateTicker(onlineRates);
+  updateTicker(converterRates);
 
   document.getElementById("rateStatus").textContent=
-  "نرخ آنلاین دریافت شد. آخرین به‌روزرسانی منبع: "+onlineDate;
+  "نرخ آنلاین دریافت شد. زمان آخرین به‌روزرسانی منبع: "+onlineDate;
 
-  calculate();
+  document.getElementById("converterStatus").textContent=
+  "نرخ آنلاین فعال است | آخرین به‌روزرسانی منبع: "+onlineDate;
+
+  calculateConverter();
+  updateRate();
  }catch(e){
   document.getElementById("rateStatus").textContent=
-  "دریافت نرخ آنلاین ممکن نشد؛ نرخ‌های دستی استفاده می‌شوند.";
-  updateTicker({
-   EUR:config.EUR,
-   TRY:config.TRY,
-   AFN:config.AFN,
-   IRR:config.IRR,
-   EURTRY:config.EURTRY
-  });
+  "خطا در دریافت نرخ آنلاین. نتیجه تازه قابل تأیید نیست.";
+  document.getElementById("converterStatus").textContent=
+  "اتصال به منبع نرخ ارز برقرار نشد. لطفاً اینترنت را بررسی و دوباره تلاش کنید.";
  }
 }
 
-/* نرخ‌های ماشین حساب */
+/* ماشین حساب چند ارزی */
+function calculateConverter(){
+ if(!converterRates){
+  document.getElementById("converterStatus").textContent=
+  "نرخ آنلاین موجود نیست؛ تبدیل ارز فعلاً انجام نمی‌شود.";
+  return;
+ }
+
+ const amount=Number(document.getElementById("converterAmount").value);
+ const from=document.getElementById("converterFrom").value;
+
+ if(!Number.isFinite(amount)||amount<0){
+  document.getElementById("converterStatus").textContent="مبلغ واردشده معتبر نیست.";
+  return;
+ }
+
+ /* تبدیل مبلغ مبدأ به دالر */
+ const amountUSD=amount/converterRates[from];
+
+ /* تبدیل دالر به چهار ارز مقصد */
+ const resultTRY=amountUSD*converterRates.TRY;
+ const resultEUR=amountUSD*converterRates.EUR;
+ const resultAFN=amountUSD*converterRates.AFN;
+ const resultIRR=amountUSD*converterRates.IRR;
+
+ document.getElementById("convertTRY").textContent=fmt(resultTRY,2)+" TRY";
+ document.getElementById("convertEUR").textContent=fmt(resultEUR,2)+" EUR";
+ document.getElementById("convertAFN").textContent=fmt(resultAFN,2)+" AFN";
+ document.getElementById("convertIRR").textContent=fmt(resultIRR,2)+" Toman";
+
+ document.getElementById("converterStatus").textContent=
+ "تبدیل بر اساس نرخ آنلاین مرجع انجام شد. مقدار ورودی: "+fmt(amount,2)+" "+from;
+}
+
+document.getElementById("converterAmount").addEventListener("input",calculateConverter);
+document.getElementById("converterFrom").addEventListener("change",calculateConverter);
+
+/* نرخ ماشین حساب سفارش */
 function getRates(){
  return onlineRates||{
-  EUR:config.EUR,
-  TRY:config.TRY,
-  AFN:config.AFN,
-  IRR:config.IRR,
-  EURTRY:config.EURTRY
+  EUR:config.EUR,USD:1,TRY:config.TRY,
+  AFN:config.AFN,IRR:config.IRR,EURTRY:config.EURTRY
  };
 }
 
@@ -538,11 +417,9 @@ function updateRate(){
  if(currency==="TRY")rate.value=r.TRY;
  if(currency==="AFN")rate.value=r.AFN;
  if(currency==="IRR")rate.value=r.IRR;
-
  calculate();
 }
 
-/* محاسبه */
 function calculate(){
  const currency=document.getElementById("currency").value;
  const amount=Number(document.getElementById("amount").value);
@@ -571,12 +448,10 @@ document.getElementById("currency").addEventListener("change",updateRate);
  document.getElementById(id).addEventListener("input",calculate);
 });
 
-/* بخش الماس ایمو */
 function toggleImoPrices(){
  document.getElementById("imoPrices").classList.toggle("show");
 }
 
-/* گرفتن مشخصات سفارش */
 function getOrder(){
  const name=document.getElementById("accountName").value.trim();
  const id=document.getElementById("accountId").value.trim();
@@ -598,7 +473,6 @@ function getOrder(){
  const divide=["TRY","AFN","IRR"].includes(currency);
  const dollar=Math.floor(divide?amount/rate:amount*rate);
  const diamonds=dollar*multiplier;
-
  return {name,id,phone,amount,rate,multiplier,currency,dollar,diamonds};
 }
 
@@ -620,22 +494,16 @@ function fullMessage(o){
 }
 
 function openWhatsApp(phone,message){
- window.open(
-  "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
-  "_blank"
- );
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 }
 
 function sendCustomerOrder(){
- const o=getOrder();
- if(!o)return;
+ const o=getOrder();if(!o)return;
  openWhatsApp(o.phone,fullMessage(o));
 }
 
 function sendProcessingMessage(){
- const o=getOrder();
- if(!o)return;
-
+ const o=getOrder();if(!o)return;
  const message=
  "سلام "+o.name+" عزیز 🌹\n\n"+
  "سفارش الماس ایمو شما توسط مرچنت ادیب افغان ثبت شده است.\n"+
@@ -643,17 +511,12 @@ function sendProcessingMessage(){
  "تعداد الماس: "+fmt(o.diamonds)+" 💎\n\n"+
  "لطفاً منتظر باشید؛ الماس شما در حال ارسال است.\n"+
  "با احترام، ADYB AFGHAN MERCHANT FA TEAM 🇦🇫";
-
  openWhatsApp(o.phone,message);
 }
 
 function sendSellerOrder(){
- const o=getOrder();
- if(!o)return;
- openWhatsApp(
-  SELLER_PHONE,
-  "📩 سفارش جدید الماس ایمو\n\n"+fullMessage(o)
- );
+ const o=getOrder();if(!o)return;
+ openWhatsApp(SELLER_PHONE,"📩 سفارش جدید الماس ایمو\n\n"+fullMessage(o));
 }
 
 /* پنل مدیریت */
@@ -663,10 +526,8 @@ function showLogin(){
 
 function login(){
  if(document.getElementById("password").value!==config.password){
-  alert("رمز مدیریت اشتباه است");
-  return;
+  alert("رمز مدیریت اشتباه است");return;
  }
-
  document.getElementById("settings").style.display="block";
  document.getElementById("adminEUR").value=config.EUR;
  document.getElementById("adminTRY").value=config.TRY;
@@ -679,17 +540,13 @@ function login(){
 }
 
 function saveSettings(){
- const keys=[
-  "EUR","TRY","AFN","IRR","multiplier",
-  "buyTRY","sellTRY","EURTRY"
- ];
+ const keys=["EUR","TRY","AFN","IRR","multiplier","buyTRY","sellTRY","EURTRY"];
  const updated={...config};
 
  for(const key of keys){
   const value=Number(document.getElementById("admin"+key).value);
   if(!Number.isFinite(value)||value<=0){
-   alert("تمام نرخ‌ها باید بیشتر از صفر باشند.");
-   return;
+   alert("تمام نرخ‌ها باید بیشتر از صفر باشند.");return;
   }
   updated[key]=value;
  }
@@ -704,14 +561,8 @@ function saveSettings(){
  document.getElementById("sellRateDisplay").textContent=fmt(config.sellTRY,3)+" TRY";
  document.getElementById("eurTryDisplay").textContent=fmt(config.EURTRY,3)+" TRY";
 
- onlineRates=null;
  document.getElementById("newPassword").value="";
- updateTicker({
-  EUR:config.EUR,TRY:config.TRY,AFN:config.AFN,
-  IRR:config.IRR,EURTRY:config.EURTRY
- });
  updateRate();
-
  alert("تنظیمات ذخیره شد.");
 }
 
@@ -721,7 +572,7 @@ function logout(){
  document.getElementById("password").value="";
 }
 
-/* شروع سایت */
+/* شروع */
 document.getElementById("multiplier").value=config.multiplier;
 document.getElementById("buyRateDisplay").textContent=fmt(config.buyTRY,3)+" TRY";
 document.getElementById("sellRateDisplay").textContent=fmt(config.sellTRY,3)+" TRY";
@@ -729,7 +580,9 @@ document.getElementById("eurTryDisplay").textContent=fmt(config.EURTRY,3)+" TRY"
 
 updateRate();
 loadOnlineRates();
-setInterval(loadOnlineRates,5*60*1000);
+
+/* بررسی مجدد هر ۳۰ دقیقه؛ زمان به‌روزرسانی واقعی تابع منبع نرخ است */
+setInterval(loadOnlineRates,30*60*1000);
 </script>
 </body>
 </html>
