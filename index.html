@@ -5,64 +5,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADYB AFGHAN 🇦🇫</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101010;color:#f5f5f5;
- font-family:Tahoma,Arial,sans-serif;padding:16px;
+ margin:0;padding:15px;background:#101010;color:#fff;
+ font-family:Tahoma,Arial,sans-serif
 }
 .container{max-width:520px;margin:auto}
-header{text-align:center;padding:20px 10px}
-.logo{font-size:38px}
-h1{color:#e5b94f;margin:10px 0;font-size:26px}
+header{text-align:center;padding:20px 5px}
+.logo{font-size:42px}
+h1{color:#e8bd59;font-size:27px;margin:10px 0}
 header p{color:#aaa;font-size:13px}
 .card{
- background:#1b1b1b;border:1px solid #5b4721;
- border-radius:15px;padding:17px;margin-bottom:14px;
+ background:#1c1c1c;border:1px solid #665025;
+ border-radius:15px;padding:17px;margin-bottom:15px
 }
-.step{color:#e8bc59;font-weight:bold;margin-bottom:12px}
-label{display:block;color:#ccc;font-size:13px;margin:12px 0 7px}
+.step{color:#e9c16a;font-weight:bold;font-size:16px;margin-bottom:14px}
+label{display:block;color:#ccc;font-size:13px;margin:13px 0 7px}
 input,select{
  width:100%;padding:13px;border-radius:9px;
  border:1px solid #555;background:#292929;
- color:white;font-size:17px;outline:none;
+ color:white;font-size:16px;outline:none
 }
-input:focus,select:focus{border-color:#e8bc59}
+input:focus,select:focus{border-color:#e8bd59}
 .result{
- background:#302716;border:1px solid #8a692c;
- padding:15px;border-radius:12px;margin-top:12px;
- text-align:center;
+ background:#302716;border:1px solid #80632c;
+ padding:15px;border-radius:12px;margin-top:13px;text-align:center
 }
-.result small{color:#e5c77d}
+.result small{color:#e8ce91}
 .result strong{
- display:block;color:#ffd66b;font-size:25px;
+ display:block;color:#ffdc79;font-size:25px;
  margin-top:9px;direction:ltr;overflow-wrap:anywhere
 }
 .equation{
  direction:ltr;text-align:center;color:#fff;
- font-size:17px;font-weight:bold;margin-top:12px
+ font-size:16px;margin-top:12px;overflow-wrap:anywhere
 }
 .final{
  background:linear-gradient(135deg,#493718,#211a0d);
  border:2px solid #d5a83f;text-align:center;
- padding:22px 12px;border-radius:16px;margin-top:15px
+ padding:22px 12px;border-radius:16px;margin:15px 0
 }
 .final small{color:#f3d48b;font-size:14px}
 .final strong{
- display:block;font-size:32px;color:#ffdb75;
+ display:block;font-size:34px;color:#ffdc79;
  margin:12px 0;direction:ltr;overflow-wrap:anywhere
 }
 button{
- width:100%;padding:13px;border:0;border-radius:10px;
+ width:100%;padding:14px;border:0;border-radius:10px;
  background:#d8aa43;color:#17120a;font-weight:bold;
- font-size:16px;margin-top:12px;cursor:pointer
+ font-size:16px;margin-top:11px;cursor:pointer
 }
-button.secondary{background:#333;color:#fff;border:1px solid #666}
+.whatsapp{background:#20bd5a;color:white}
+.secondary{background:#333;color:#fff;border:1px solid #666}
 .admin{display:none;margin-top:12px}
-.note{font-size:12px;color:#aaa;line-height:1.9}
+.adminSettings{display:none}
+.note{font-size:12px;color:#aaa;line-height:2}
 footer{text-align:center;color:#777;font-size:12px;padding:18px}
+hr{border:0;border-top:1px solid #555;margin:15px 0}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -73,34 +77,31 @@ footer{text-align:center;color:#777;font-size:12px;padding:18px}
 </header>
 
 <div class="card">
- <div class="step">مرحله اول: تبدیل ارز به دالر</div>
+ <div class="step">① انتخاب ارز و مبلغ</div>
 
- <label>نوع ارز</label>
+ <label>نوع پول خود را انتخاب کنید</label>
  <select id="currency">
-  <option value="EUR">یورو (EUR)</option>
-  <option value="USD">دالر (USD)</option>
-  <option value="TRY">لیر ترکیه (TRY)</option>
-  <option value="IRR">تومان ایران (IRR)</option>
-  <option value="AFN">افغانی (AFN)</option>
+  <option value="EUR">یورو (EUR) €</option>
+  <option value="USD">دالر آمریکا (USD) $</option>
+  <option value="TRY">لیر ترکیه (TRY) ₺</option>
+  <option value="AFN">افغانی (AFN) ؋</option>
+  <option value="IRR">تومان ایران</option>
  </select>
 
- <label>مبلغ مورد نظر</label>
+ <label>مبلغ پول</label>
  <input id="amount" type="number" value="240" min="0" step="any">
 
- <label>نرخ تبدیل هر واحد ارز به دالر</label>
- <input id="rate" type="number" value="1.07" min="0" step="any">
-
  <div class="result">
-  <small>مبلغ تبدیل‌شده به دالر</small>
-  <strong id="dollarResult">256 $</strong>
-  <div class="equation" id="firstEquation">240 × 1.07 = 256</div>
+  <small id="rateTitle">نرخ تبدیل یورو به دالر</small>
+  <strong id="rateDisplay">1 EUR = 1.07 USD</strong>
+  <div class="equation" id="firstEquation">240 × 1.07 = 256 USD</div>
  </div>
 </div>
 
 <div class="card">
- <div class="step">مرحله دوم: تبدیل دالر به الماس</div>
+ <div class="step">② تبدیل دالر به الماس</div>
 
- <label>ضریب الماس (۵۵ یعنی ۵۵ هزار)</label>
+ <label>ضریب الماس به ازای هر دالر</label>
  <input id="multiplier" type="number" value="55" min="0" step="any">
 
  <div class="result">
@@ -115,13 +116,24 @@ footer{text-align:center;color:#777;font-size:12px;padding:18px}
  <small>الماس ایمو</small>
 </div>
 
-<button onclick="copyResult()">کاپی نتیجه محاسبه</button>
+<button class="whatsapp" onclick="sendWhatsApp()">
+ 📲 ارسال تمام مشخصات به واتساپ
+</button>
 
-<button class="secondary" onclick="resetCalculator()">پاک کردن محاسبه</button>
+<button onclick="copyResult()">
+ 📋 کاپی محاسبه
+</button>
 
-<div class="card" style="margin-top:20px">
- <div class="step">⚙️ تنظیمات مدیریت</div>
- <button class="secondary" onclick="showLogin()">ورود به پنل مدیریت</button>
+<button class="secondary" onclick="resetCalculator()">
+ پاک کردن محاسبه
+</button>
+
+<div class="card" style="margin-top:22px">
+ <div class="step">⚙️ پنل مدیریت سایت</div>
+
+ <button class="secondary" onclick="showLogin()">
+ ورود به تنظیمات مدیریت
+ </button>
 
  <div class="admin" id="adminPanel">
   <label>رمز مدیریت</label>
@@ -129,29 +141,34 @@ footer{text-align:center;color:#777;font-size:12px;padding:18px}
 
   <button onclick="login()">ورود</button>
 
-  <div id="settings" style="display:none">
-   <div class="step" style="margin-top:20px">تنظیم نرخ ارزها</div>
+  <div class="adminSettings" id="settings">
 
-   <label>یورو به دالر</label>
+   <hr>
+   <div class="step">تنظیم نرخ ارزها</div>
+
+   <label>هر ۱ یورو چند دالر است؟</label>
    <input id="adminEUR" type="number" step="any">
 
-   <label>دالر به دالر</label>
-   <input id="adminUSD" type="number" step="any">
-
-   <label>لیر ترکیه به دالر</label>
+   <label>هر ۱ دالر چند لیر ترکیه است؟</label>
    <input id="adminTRY" type="number" step="any">
 
-   <label>تومان به دالر</label>
-   <input id="adminIRR" type="number" step="any">
-
-   <label>افغانی به دالر</label>
+   <label>هر ۱ دالر چند افغانی است؟</label>
    <input id="adminAFN" type="number" step="any">
 
-   <label>ضریب پیش‌فرض الماس (مثلاً ۵۵ یا ۵۶)</label>
+   <label>هر ۱ دالر چند دالر است؟</label>
+   <input id="adminUSD" type="number" step="any">
+
+   <label>نرخ تبدیل هر تومان به دالر</label>
+   <input id="adminIRR" type="number" step="any">
+
+   <hr>
+   <div class="step">تنظیم الماس</div>
+
+   <label>ضریب الماس هر دالر</label>
    <input id="adminMultiplier" type="number" step="any">
 
-   <label>رمز جدید مدیریت</label>
-   <input id="newPassword" type="password" placeholder="در صورت نیاز رمز جدید">
+   <label>رمز جدید مدیریت (اختیاری)</label>
+   <input id="newPassword" type="password" placeholder="رمز جدید">
 
    <button onclick="saveSettings()">ذخیره تنظیمات</button>
    <button class="secondary" onclick="logout()">خروج از مدیریت</button>
@@ -160,20 +177,20 @@ footer{text-align:center;color:#777;font-size:12px;padding:18px}
 </div>
 
 <p class="note">
-توجه: نرخ‌های اولیه نمونه هستند و نرخ زنده بازار نیستند.
-نرخ‌ها و ضریب را مطابق قیمت روز خود تنظیم کنید.
+توجه: نرخ‌ها مطابق ارقام تنظیم‌شده توسط مدیر هستند و خودکار از بازار دریافت نمی‌شوند.
+مبلغ دالر در محاسبه به عدد کامل پایین گرد می‌شود.
 </p>
 
-<footer>ADYB AFGHAN 🇦🇫 | Diamond Calculator 💎</footer>
+<footer>ADYB AFGHAN 🇦🇫 | DIAMOND CALCULATOR 💎</footer>
 </div>
 
 <script>
-const defaults = {
+const DEFAULTS = {
  EUR:1.07,
  USD:1,
- TRY:0.023,
+ TRY:51,
+ AFN:64,
  IRR:0.000015,
- AFN:0.014,
  multiplier:55,
  password:"123456"
 };
@@ -181,84 +198,156 @@ const defaults = {
 let config;
 
 try{
- config=JSON.parse(localStorage.getItem("adybSettings")) || defaults;
+ const saved=localStorage.getItem("adybSettings");
+ config=saved ? {...DEFAULTS,...JSON.parse(saved)} : {...DEFAULTS};
 }catch(e){
- config={...defaults};
+ config={...DEFAULTS};
 }
 
-function formatNumber(n){
+function fmt(n){
  return Number(n).toLocaleString("en-US",{
   maximumFractionDigits:2
  });
 }
 
+function getDollarCalculation(amount,currency){
+ switch(currency){
+  case "EUR":
+   return {
+    exact:amount*config.EUR,
+    formula:fmt(amount)+" × "+fmt(config.EUR),
+    rateText:"1 EUR = "+fmt(config.EUR)+" USD",
+    title:"نرخ تبدیل یورو به دالر"
+   };
+
+  case "USD":
+   return {
+    exact:amount,
+    formula:fmt(amount)+" × 1",
+    rateText:"1 USD = 1 USD",
+    title:"نرخ دالر آمریکا"
+   };
+
+  case "TRY":
+   return {
+    exact:amount/config.TRY,
+    formula:fmt(amount)+" ÷ "+fmt(config.TRY),
+    rateText:"1 USD = "+fmt(config.TRY)+" TRY",
+    title:"نرخ تبدیل لیر به دالر"
+   };
+
+  case "AFN":
+   return {
+    exact:amount/config.AFN,
+    formula:fmt(amount)+" ÷ "+fmt(config.AFN),
+    rateText:"1 USD = "+fmt(config.AFN)+" AFN",
+    title:"نرخ تبدیل افغانی به دالر"
+   };
+
+  case "IRR":
+   return {
+    exact:amount*config.IRR,
+    formula:fmt(amount)+" × "+fmt(config.IRR),
+    rateText:"1 IRR = "+config.IRR+" USD",
+    title:"نرخ تبدیل تومان به دالر"
+   };
+ }
+}
+
 function calculate(){
  const currency=document.getElementById("currency").value;
  const amount=Number(document.getElementById("amount").value);
- const rate=Number(document.getElementById("rate").value);
  const multiplier=Number(document.getElementById("multiplier").value);
 
- if(!Number.isFinite(amount)||!Number.isFinite(rate)||
- !Number.isFinite(multiplier)||amount<0||rate<0||multiplier<0){
+ if(!Number.isFinite(amount)||!Number.isFinite(multiplier)||
+ amount<0||multiplier<0){
   return;
  }
 
- // برای مطابقت با مثال، مبلغ دالر به عدد صحیح پایین گرد می‌شود.
- const exactDollar=amount*rate;
- const dollar=Math.floor(exactDollar);
+ const data=getDollarCalculation(amount,currency);
+
+ // مطابق مثال، دالر به عدد کامل پایین گرد می‌شود.
+ const dollar=Math.floor(data.exact);
  const diamonds=dollar*multiplier;
 
- document.getElementById("dollarResult").textContent=
-  formatNumber(dollar)+" $";
+ document.getElementById("rateTitle").textContent=data.title;
+ document.getElementById("rateDisplay").textContent=data.rateText;
 
  document.getElementById("firstEquation").textContent=
-  formatNumber(amount)+" × "+formatNumber(rate)+" = "+formatNumber(dollar);
+ data.formula+" = "+fmt(dollar)+" USD";
 
  document.getElementById("secondEquation").textContent=
-  formatNumber(dollar)+" × "+formatNumber(multiplier)+" = "+formatNumber(diamonds);
+ fmt(dollar)+" × "+fmt(multiplier)+" = "+fmt(diamonds);
 
- document.getElementById("diamondResult").textContent=
-  formatNumber(diamonds);
+ document.getElementById("diamondResult").textContent=fmt(diamonds);
 }
 
-function updateRate(){
- const currency=document.getElementById("currency").value;
- document.getElementById("rate").value=config[currency];
+function updateCalculator(){
+ document.getElementById("multiplier").value=config.multiplier;
  calculate();
 }
 
-document.getElementById("currency").addEventListener("change",updateRate);
-
-["amount","rate","multiplier"].forEach(id=>{
+["amount","multiplier"].forEach(id=>{
  document.getElementById(id).addEventListener("input",calculate);
 });
+
+document.getElementById("currency").addEventListener("change",calculate);
+
+function getOrderMessage(){
+ const currency=document.getElementById("currency").value;
+ const amount=Number(document.getElementById("amount").value);
+ const multiplier=Number(document.getElementById("multiplier").value);
+ const data=getDollarCalculation(amount,currency);
+
+ const dollar=Math.floor(data.exact);
+ const diamonds=dollar*multiplier;
+
+ return (
+ "💎 ADYB AFGHAN 🇦🇫\n"+
+ "جزئیات محاسبه سفارش الماس ایمو\n\n"+
+ "ارز انتخاب‌شده: "+currency+"\n"+
+ "مبلغ اولیه: "+fmt(amount)+" "+currency+"\n"+
+ "نرخ تبدیل: "+data.rateText+"\n"+
+ "محاسبه تبدیل به دالر: "+data.formula+"\n"+
+ "مبلغ نهایی دالر: "+fmt(dollar)+" USD\n\n"+
+ "ضریب تبدیل دالر به الماس: "+fmt(multiplier)+"\n"+
+ "محاسبه الماس: "+fmt(dollar)+" × "+fmt(multiplier)+"\n"+
+ "تعداد نهایی الماس: "+fmt(diamonds)+" 💎\n\n"+
+ "ADYB AFGHAN 🇦🇫"
+ );
+}
+
+function sendWhatsApp(){
+ const amount=Number(document.getElementById("amount").value);
+ const rate=Number(document.getElementById("multiplier").value);
+
+ if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(rate)||rate<=0){
+  alert("لطفاً مبلغ و ضریب را درست وارد کنید");
+  return;
+ }
+
+ const phone="4915212898695";
+ const message=encodeURIComponent(getOrderMessage());
+ const url="https://wa.me/"+phone+"?text="+message;
+
+ window.open(url,"_blank");
+}
+
+function copyResult(){
+ const message=getOrderMessage();
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(message)
+  .then(()=>alert("مشخصات محاسبه کاپی شد"))
+  .catch(()=>alert(message));
+ }else{
+  alert(message);
+ }
+}
 
 function resetCalculator(){
  document.getElementById("amount").value=0;
  calculate();
-}
-
-function copyResult(){
- const amount=document.getElementById("amount").value;
- const currency=document.getElementById("currency").value;
- const dollar=document.getElementById("dollarResult").textContent;
- const multiplier=document.getElementById("multiplier").value;
- const diamonds=document.getElementById("diamondResult").textContent;
-
- const result=
- "ADYB AFGHAN 🇦🇫\n"+
- "مبلغ: "+amount+" "+currency+"\n"+
- "مبلغ به دالر: "+dollar+"\n"+
- "ضریب الماس: "+multiplier+" هزار\n"+
- "تعداد نهایی الماس: "+diamonds+" 💎";
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(result)
-   .then(()=>alert("نتیجه کاپی شد"))
-   .catch(()=>alert(result));
- }else{
-  alert(result);
- }
 }
 
 function showLogin(){
@@ -267,54 +356,61 @@ function showLogin(){
 
 function login(){
  const pass=document.getElementById("password").value;
+
  if(pass!==config.password){
-  alert("رمز عبور اشتباه است");
+  alert("رمز مدیریت اشتباه است");
   return;
  }
 
  document.getElementById("settings").style.display="block";
+
  document.getElementById("adminEUR").value=config.EUR;
  document.getElementById("adminUSD").value=config.USD;
  document.getElementById("adminTRY").value=config.TRY;
- document.getElementById("adminIRR").value=config.IRR;
  document.getElementById("adminAFN").value=config.AFN;
+ document.getElementById("adminIRR").value=config.IRR;
  document.getElementById("adminMultiplier").value=config.multiplier;
 }
 
 function saveSettings(){
- const fields=["EUR","USD","TRY","IRR","AFN","multiplier"];
- const newConfig={...config};
+ const keys=["EUR","USD","TRY","AFN","IRR","multiplier"];
+ const updated={...config};
 
- for(const key of fields){
+ for(const key of keys){
   const value=Number(document.getElementById("admin"+key).value);
-  if(!Number.isFinite(value)||value<0){
-   alert("لطفاً تمام نرخ‌ها را درست وارد کنید");
+
+  if(!Number.isFinite(value)||value<=0){
+   alert("تمام نرخ‌ها و ضریب باید بیشتر از صفر باشند");
    return;
   }
-  newConfig[key]=value;
+
+  updated[key]=value;
  }
 
- const newPass=document.getElementById("newPassword").value;
- if(newPass.trim()!=="") newConfig.password=newPass;
+ const newPassword=document.getElementById("newPassword").value.trim();
 
- config=newConfig;
+ if(newPassword!==""){
+  updated.password=newPassword;
+ }
+
+ config=updated;
+
  localStorage.setItem("adybSettings",JSON.stringify(config));
 
- document.getElementById("multiplier").value=config.multiplier;
- updateRate();
+ document.getElementById("newPassword").value="";
 
- alert("تنظیمات ذخیره شد");
+ updateCalculator();
+
+ alert("تنظیمات با موفقیت ذخیره شد");
 }
 
 function logout(){
  document.getElementById("settings").style.display="none";
- document.getElementById("password").value="";
  document.getElementById("adminPanel").style.display="none";
+ document.getElementById("password").value="";
 }
 
-document.getElementById("multiplier").value=config.multiplier;
-updateRate();
-calculate();
+updateCalculator();
 </script>
 </body>
 </html>
